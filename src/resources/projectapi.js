@@ -737,11 +737,11 @@ class ProjectApi {
         });
     }
 
-    getReports(type, userOrId, page = 0) {
+    getReports(type, id, page = 0) {
         if (type !== "project" && type !== "user")
             throw new Error("Invalid reporting type");
         return new Promise((resolve, reject) => {
-            const url = `${OriginApiUrl}/api/v1/reports/getReportsByTarget?target=${encodeURIComponent(userOrId)}&page=${page}`;
+            const url = `${OriginApiUrl}/api/v1/reports/getReportsByTarget?target=${encodeURIComponent(id)}&page=${page}`;
             fetch(url, {
                 headers: {
                     Authorization: `Bearer ${this.token}`,

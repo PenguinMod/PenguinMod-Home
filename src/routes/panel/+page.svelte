@@ -13,7 +13,7 @@
     import BlobAndDataUrl from "../../resources/blobanddataurl.js";
     import FileTypes from "./filetypes.js";
     import pmp_protobuf from "pmp-protobuf";
-    import md5 from 'js-md5';
+    import md5 from "js-md5";
 
     const ProjectClient = new ProjectApi();
 
@@ -126,13 +126,17 @@
         fetch("/censor/costume.svg")
             .then((req) => req.bytes())
             .then((res) => {
-                censorCostume = new Blob([res], { type: 'application/octet-stream' });
+                censorCostume = new Blob([res], {
+                    type: "application/octet-stream",
+                });
                 costumeMd5 = md5(res);
             });
         fetch("/censor/sound.mp3")
             .then((req) => req.bytes())
             .then((res) => {
-                censorAudio = new Blob([res], { type: 'application/octet-stream' });
+                censorAudio = new Blob([res], {
+                    type: "application/octet-stream",
+                });
                 soundMd5 = md5(res);
             });
 
@@ -165,7 +169,7 @@
 
                 selectedUsername = linkedState.get("username");
                 selectedProjectRef = linkedState.get("project");
-                selectedDisputeID = linkedState.get('message');
+                selectedDisputeID = linkedState.get("message");
                 if (linkedState.has("reject")) {
                     rejectionPageOpen = true;
                     selectedProjectRef = linkedState.get("reject");
@@ -291,8 +295,9 @@
         projectFileLoading = false;
     }
     $: onSelectedProjectChanged(selectedProjectId);
-    $: if (selectedProjectId) invalidate(linkedState.set("project", selectedProjectId));
-        else invalidate(linkedState.delete("project"));
+    $: if (selectedProjectId)
+        invalidate(linkedState.set("project", selectedProjectId));
+    else invalidate(linkedState.delete("project"));
     $: if (browser && assetIframe && !assetIframe?.src)
         fetch("/asset-preview.html")
             .then((req) => req.blob())
@@ -318,7 +323,7 @@
     let broadcastPolicyChange = false;
     let broadcastGuidelinesChange = false;
     let disputeMessages = null;
-    let selectedDisputeID = '';
+    let selectedDisputeID = "";
     let threadMessages = [];
     function onSelectedDisputeChange(disputeId) {
         if (!browser) return;
@@ -326,14 +331,21 @@
 
         threadMessages = [];
         ProjectClient.getMessageThread(disputeId)
-            .then(async messages => {
+            .then(async (messages) => {
                 threadMessages = messages;
                 if (!threadMessages) return;
                 if (!disputeMessages) return;
-                const dispute = disputeMessages.find(message => message.id === selectedDisputeID);
+                const dispute = disputeMessages.find(
+                    (message) => message.id === selectedDisputeID,
+                );
                 if (!dispute) {
-                    const username = await ProjectApi.getUsernameById(messages[0].receiver).catch(() => '*Unknown User*');
-                    disputeMessages.unshift({ ...messages[0], receiver: username });
+                    const username = await ProjectApi.getUsernameById(
+                        messages[0].receiver,
+                    ).catch(() => "*Unknown User*");
+                    disputeMessages.unshift({
+                        ...messages[0],
+                        receiver: username,
+                    });
                     selectedDisputeID = messages[0].id; // make sure it automatically opens
                     disputeMessages = disputeMessages;
                     return;
@@ -355,8 +367,9 @@
             });
     }
     $: onSelectedDisputeChange(selectedDisputeID);
-    $: if (selectedDisputeID) invalidate(linkedState.set('message', selectedDisputeID))
-        else invalidate(linkedState.delete('message'));
+    $: if (selectedDisputeID)
+        invalidate(linkedState.set("message", selectedDisputeID));
+    else invalidate(linkedState.delete("message"));
 
     /* --- Users category --- */
     let userReportsLoaded = false;
@@ -421,8 +434,9 @@
             });
     }
     $: onSelectedUserChange(selectedUsername);
-    $: if (selectedUsername) invalidate(linkedState.set("username", selectedUsername));
-        else invalidate(linkedState.delete("username"));
+    $: if (selectedUsername)
+        invalidate(linkedState.set("username", selectedUsername));
+    else invalidate(linkedState.delete("username"));
 
     /* --- Admin category --- */
     let connections = "";
@@ -456,13 +470,21 @@
             case "messages":
                 if (messageToUser) messageTarget = selectedUsername;
                 ProjectClient.getDisputeMessages(0)
-                    .then(async disputes => {
-                        disputeMessages = await Promise.all(disputes.map(async dispute => ({
-                            ...dispute,
-                            receiver: await ProjectApi.getUsernameById(dispute.receiver).catch(() => '*Unknown User*')
-                        })));
+                    .then(async (disputes) => {
+                        disputeMessages = await Promise.all(
+                            disputes.map(async (dispute) => ({
+                                ...dispute,
+                                receiver: await ProjectApi.getUsernameById(
+                                    dispute.receiver,
+                                ).catch(() => "*Unknown User*"),
+                            })),
+                        );
                         if (!selectedDisputeID) return;
-                        if (!disputeMessages.some(message => message.id === selectedDisputeID))
+                        if (
+                            !disputeMessages.some(
+                                (message) => message.id === selectedDisputeID,
+                            )
+                        )
                             onSelectedDisputeChange(selectedDisputeID);
                     })
                     .catch((err) => {
@@ -760,12 +782,18 @@
                                                 content.reporter.username}
                                         >
                                             <summary>
-                                                <span on:click={e => e.preventDefault()}>{report.reporter.username}</span>
+                                                <span
+                                                    on:click={(e) =>
+                                                        e.preventDefault()}
+                                                >
+                                                    {report.reporter.username}
+                                                </span>
                                                 <Button
                                                     on:click={() => {
                                                         tab = "users";
                                                         selectedUsername =
-                                                            report.reporter.username;
+                                                            report.reporter
+                                                                .username;
                                                     }}
                                                     label="Select user"
                                                     small
@@ -1261,7 +1289,7 @@
                                 {#each Object.entries(projectJson.extensionURLs) as [extId, url]}
                                     <option value={url}>
                                         {extId}
-                                        {#if !url.startsWith('data:')}
+                                        {#if !url.startsWith("data:")}
                                             <em>({url})</em>
                                         {:else}
                                             <em>(Data URL)</em>
@@ -1440,16 +1468,17 @@
                         <Button
                             label="Send"
                             style="width: 100%; height: 100%"
-                            on:click={() => ProjectClient.sendModeratorMessage(
+                            on:click={() =>
+                                ProjectClient.sendModeratorMessage(
                                     messageTarget,
                                     messageContent,
                                     messageRepliable,
                                 )
-                                .then(() => alert("Message Sent!"))
-                                .catch((err) => {
-                                    console.error(err);
-                                    alert(err);
-                                })}
+                                    .then(() => alert("Message Sent!"))
+                                    .catch((err) => {
+                                        console.error(err);
+                                        alert(err);
+                                    })}
                         />
                     </div>
                 </div>
@@ -1521,7 +1550,7 @@
                                 class="reports-user-button reports-project-button"
                                 on:click={() => {
                                     if (selectedDisputeID === dispute.id)
-                                        return (selectedDisputeID = '');
+                                        return (selectedDisputeID = "");
                                     selectedDisputeID = dispute.id;
                                 }}
                             >
@@ -1573,57 +1602,99 @@
                                                         small
                                                         on:click={() => {
                                                             tab = "users";
-                                                            selectedUsername = dispute.receiver;
+                                                            selectedUsername =
+                                                                dispute.receiver;
                                                         }}
                                                         label="Select user"
                                                     />
                                                     <Button
-                                                        color="red" small
+                                                        color="red"
+                                                        small
                                                         label="Delete message"
-                                                        on:click={() => ProjectClient.deleteModeratorMessage(messageTarget)
-                                                            .then(() => {
-                                                                threadMessages.splice(idx, 1);
-                                                                threadMessages = threadMessages;
-                                                                if (threadMessages.length <= 0) {
-                                                                    const idx = disputeMessages.findIndex(dispute => dispute.id === message.id);
-                                                                    disputeMessages.splice(idx, 1);
-                                                                    disputeMessages = disputeMessages;
-                                                                }
-                                                            })
-                                                            .catch((err) => {
-                                                                console.error(err);
-                                                                alert(err);
-                                                            })}
+                                                        on:click={() =>
+                                                            ProjectClient.deleteModeratorMessage(
+                                                                messageTarget,
+                                                            )
+                                                                .then(() => {
+                                                                    threadMessages.splice(
+                                                                        idx,
+                                                                        1,
+                                                                    );
+                                                                    threadMessages =
+                                                                        threadMessages;
+                                                                    if (
+                                                                        threadMessages.length <=
+                                                                        0
+                                                                    ) {
+                                                                        const idx =
+                                                                            disputeMessages.findIndex(
+                                                                                (
+                                                                                    dispute,
+                                                                                ) =>
+                                                                                    dispute.id ===
+                                                                                    message.id,
+                                                                            );
+                                                                        disputeMessages.splice(
+                                                                            idx,
+                                                                            1,
+                                                                        );
+                                                                        disputeMessages =
+                                                                            disputeMessages;
+                                                                    }
+                                                                })
+                                                                .catch(
+                                                                    (err) => {
+                                                                        console.error(
+                                                                            err,
+                                                                        );
+                                                                        alert(
+                                                                            err,
+                                                                        );
+                                                                    },
+                                                                )}
                                                     />
                                                 </legend>
 
                                                 <p>{message.message.message}</p>
                                                 {#if message.dispute}
-                                                    <p>&lt;{dispute.receiver}&gt; {message.dispute}</p>
+                                                    <p>
+                                                        &lt;{dispute.receiver}&gt;
+                                                        {message.dispute}
+                                                    </p>
                                                 {/if}
                                             </fieldset>
                                         {/each}
-                                        <div style="display: flex; flex-direction: row; padding: 5px">
+                                        <div
+                                            style="display: flex; flex-direction: row; padding: 5px"
+                                        >
                                             <textarea
                                                 bind:value={messageContent}
                                                 placeholder="Message Content..."
                                                 style="width: 100%; box-sizing: border-box; min-height: 25%"
                                             />
                                             <Button
-                                                on:click={() => ProjectClient.respondToDispute(
-                                                        threadMessages.at(-1).id,
-                                                        messageContent
+                                                on:click={() =>
+                                                    ProjectClient.respondToDispute(
+                                                        threadMessages.at(-1)
+                                                            .id,
+                                                        messageContent,
                                                     )
-                                                    .then(() => {
-                                                        threadMessages.push({
-                                                            message: { message: messageContent }
-                                                        });
-                                                        threadMessages = threadMessages;
-                                                    })
-                                                    .catch((err) => {
-                                                        console.error(err);
-                                                        alert(err);
-                                                    })}
+                                                        .then(() => {
+                                                            threadMessages.push(
+                                                                {
+                                                                    message: {
+                                                                        message:
+                                                                            messageContent,
+                                                                    },
+                                                                },
+                                                            );
+                                                            threadMessages =
+                                                                threadMessages;
+                                                        })
+                                                        .catch((err) => {
+                                                            console.error(err);
+                                                            alert(err);
+                                                        })}
                                                 label="Send"
                                             />
                                         </div>
@@ -1654,7 +1725,10 @@
                                 selectedUserReport = idx;
                                 selectedUsername = content.target;
                                 if (content.details) return;
-                                ProjectClient.getReports("user", content.target)
+                                ProjectClient.getReports(
+                                    "user",
+                                    content.targetID,
+                                )
                                     .then(
                                         (details) =>
                                             (content.details = details),
@@ -1707,12 +1781,18 @@
                                                 content.reporter.username}
                                         >
                                             <summary>
-                                                <span on:click={e => e.preventDefault()}>{report.reporter.username}</span>
+                                                <span
+                                                    on:click={(e) =>
+                                                        e.preventDefault()}
+                                                >
+                                                    {report.reporter.username}
+                                                </span>
                                                 <Button
                                                     small
                                                     on:click={() =>
                                                         (selectedUsername =
-                                                            report.reporter.username)}
+                                                            report.reporter
+                                                                .username)}
                                                     label="Select user"
                                                 />
                                             </summary>
@@ -2165,7 +2245,10 @@
                                                 selectedUsername,
                                                 false,
                                             )
-                                                .then(() => (userIPBanned = false))
+                                                .then(
+                                                    () =>
+                                                        (userIPBanned = false),
+                                                )
                                                 .catch((err) => {
                                                     console.error(err);
                                                     alert(err);
@@ -2306,25 +2389,32 @@
                                                             365 *
                                                             24 *
                                                             60 *
-                                                            60 * 1000;
+                                                            60 *
+                                                            1000;
                                                         break;
                                                     case "D":
                                                         seconds +=
                                                             digits *
                                                             24 *
                                                             60 *
-                                                            60 * 1000;
+                                                            60 *
+                                                            1000;
                                                         break;
                                                     case "H":
                                                         seconds +=
-                                                            digits * 60 * 60 * 1000;
+                                                            digits *
+                                                            60 *
+                                                            60 *
+                                                            1000;
                                                         break;
                                                     case "M":
-                                                        seconds += digits * 60 * 1000;
+                                                        seconds +=
+                                                            digits * 60 * 1000;
                                                         break;
                                                     case "S":
                                                         seconds +=
-                                                            Number(digits) * 1000;
+                                                            Number(digits) *
+                                                            1000;
                                                         break;
                                                 }
                                             }
@@ -2345,12 +2435,14 @@
                                                     "Cant ban for negative time!!",
                                                 );
 
-                                            userBanTimeout = new Date(Date.now() + seconds);
+                                            userBanTimeout = new Date(
+                                                Date.now() + seconds,
+                                            );
                                             ProjectClient.banUser(
                                                 selectedUsername,
                                                 banReason,
                                                 seconds,
-                                                true
+                                                true,
                                             )
                                                 .then(() => (userBanned = true))
                                                 .catch((err) => {
