@@ -559,7 +559,6 @@
                 ProjectApi.getProjects(
                     projectPage,
                     false,
-                    username,
                     ProjectClient.token,
                 ).then((projectss) => {
                     canRemix.push(...projectss);
