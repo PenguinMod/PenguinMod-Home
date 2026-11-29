@@ -52,7 +52,7 @@
     let isMod = false;
     let loadingExternal = false;
 
-    let priv;
+    let priv = false;
     let projectImage;
     let projectImageURL;
     let projectData;
