@@ -42,4 +42,4 @@ You can preview the production build with `npm run preview`.
 
 BlocksProgramming is a mod of PenguinMod
 > which is a mod of TurboWarp
-> which is a mod of Scratch
+>> which is a mod of Scratch
