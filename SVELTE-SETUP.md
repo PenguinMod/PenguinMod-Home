@@ -38,6 +38,7 @@ You can preview the production build with `npm run preview`.
 > To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
 
 
-## eh
+## Notes
 
-> eh
+BlocksProgramming is a mod of PenguinMod
+> which is a mod of TurboWarp
