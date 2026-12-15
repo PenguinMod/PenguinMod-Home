@@ -353,16 +353,15 @@
     <NavigationMargin />
 
     <Alert
-        onlyShowID={"donatee:_3"}
-        text={"PenguinMod is a free-to-use visual coding website. Your support can help us keep the website working!"}
+        onlyShowID={"promoevent:_btoe1"}
+        text={"Things will be changing... very soon."}
         textBreakup={true}
         textColor={"white"}
-        hasImage={true}
-        imgSrc={"/happy.svg"}
-        imgAlt={":D"}
+        hasImage={false}
         hasButton={true}
-        buttonText={"Support"}
-        buttonHref={"/support"}
+        backColor={"#0000ff"}
+        buttonText={"Event Premiere"}
+        buttonHref={"https://www.youtube.com/watch?v=3CN-4dC4F4k"}
     />
     <StatusAlert />
 
@@ -743,38 +742,22 @@
             >
                 <!-- NOTE: This section is entirely hard-coded for time-relevant stuff, but avoid making new classes for a topic. -->
                 <div class="category-news">
-                    <div class="category-news-content">
-                        <h2 style="margin-block:4px;">
-                            Retro Remix PenguinJam has been ranked!
+                    <div class="category-news-content" style="background:black;color:white;font-family:monospace;font-size:larger;">
+                        <h2 style="margin-block:4px;font-family:monospace;">
+                            Something is coming?
                         </h2>
                         <div style="width:100%">
-                            <p>
-                                All of the projects in the Retro Remix PenguinJam have been ranked!
+                            <p style="font-family:monospace;">
+                                What is happening... Someone is...
+                            </p>
+                            <p style="font-family:monospace;">
+                                There's an event coming.
                                 <br />
-                                <br />
-                                Thanks to everyone who participated!
-                                <br />
-                                <br />
-                                If you got a bad score, that's not a bad thing! It means there's room to
-                                improve and you can do better next time around to try and get a higher score.
+                                Things will be changing... very soon.
                             </p>
                             <p style="margin-block-start:4px;">
-                                <a href="https://projects.penguinmod.com/6973390909">4th Anniversary Retro Remix PenguinJam Official Rankings</a>
+                                <a href="https://www.youtube.com/watch?v=3CN-4dC4F4k" style="font-family:monospace;color:aqua;">Event Video Premiere</a>
                             </p>
-                            <p>
-                                <i>
-                                    Missed the 4th anniversary celebration?
-                                    <br/>
-                                    <a href="https://www.youtube.com/watch?v=AVIaR7Fn9d4">
-                                        Watch everything we announced here!
-                                    </a>
-                                </i>
-                            </p>
-                            <img
-                                src="/events/news/penguinmodfourthanniversary.webp"
-                                alt="PenguinMod Fourth Anniversary"
-                                style="width:100%;"
-                            />
                         </div>
                     </div>
                     <div class="category-footer">
