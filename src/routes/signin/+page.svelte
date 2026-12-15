@@ -195,16 +195,11 @@
             </p>
 
             <div class="old-accounts-warning">
-                {@html generateMarkdown(`${TranslationHandler.textSafe(
-                    "login.linkto.oldaccounts2025.line1",
-                    currentLang,
-                    "Due to server issues, accounts & projects created from November 2024 to January 2025 have been deleted.",
-                )}
-                ${TranslationHandler.textSafe(
-                    "login.linkto.oldaccounts2025.line2",
-                    currentLang,
-                    "Check the post [here](https://penguinmod.com/devposts/3-18-2025-shutdown-incident) for more information.",
-                )}`)}
+                <p>
+                    Make sure you are signing in on penguinmod.com only.
+                    <br/>
+                    KyloMod is a temporary PenguinMod event rebranding, see <a href="/events/kylomasktakeover">the event for details</a>.
+                </p>
             </div>
 
             <button class="gsi-material-button" on:click={googleOAuth}>
@@ -603,7 +598,7 @@
 
     main a {
         margin-top: 8px;
-        color: dodgerblue;
+        color: blue;
         text-decoration: none;
     }
     :global(body.dark-mode) :global(a),
@@ -627,7 +622,7 @@
     }
 
     .Login-acc[data-canClick="true"] {
-        background: #00c3ff;
+        background: #0000ff;
         cursor: pointer;
         color: white;
     }

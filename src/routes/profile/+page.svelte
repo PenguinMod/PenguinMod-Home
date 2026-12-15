@@ -1539,7 +1539,7 @@
                                                 <!-- svelte-ignore a11y-invalid-attribute -->
                                                 <a
                                                     href="#"
-                                                    style="color:dodgerblue;font-size:.6em;"
+                                                    style="color:blue;font-size:.6em;"
                                                     on:click={() => {
                                                         isRankingUpMenu = true;
                                                     }}
@@ -2033,7 +2033,7 @@
         border-radius: 0.5rem;
     }
     .scratch-modal-title {
-        background: #00c3ff;
+        background: #0000ff;
         color: white;
         font-size: 1rem;
         display: flex;
@@ -2178,7 +2178,7 @@
         margin-block: 0;
     }
     .profile-project-link {
-        color: #4d97ff;
+        color: #0000ff;
         text-decoration: none;
     }
     .profile-project-date {
@@ -2202,8 +2202,8 @@
         border: 0;
         padding: 0;
         margin: 0 4px;
-        color: dodgerblue;
-        border-bottom: 1.5px solid dodgerblue;
+        color: blue;
+        border-bottom: 1.5px solid blue;
         cursor: pointer;
     }
     .edit-done {

@@ -830,7 +830,7 @@
     }
 
     .section-info {
-        background: #00c3ffad;
+        background: #0000ffad;
         height: 8rem;
         color: white;
         display: flex;
@@ -849,7 +849,7 @@
         align-items: center;
     }
     .edit-link {
-        color: dodgerblue;
+        color: blue;
         text-decoration: underline;
         background: transparent;
         border: 0;
@@ -870,7 +870,7 @@
     }
 
     .verify-link {
-        color: dodgerblue;
+        color: blue;
         text-decoration: underline;
         background: transparent;
         border: 0;
@@ -1125,7 +1125,7 @@
         border: 1px solid rgba(0, 0, 0, 0.4);
     }
     .email-edit-save {
-        background: dodgerblue;
+        background: blue;
         color: white;
         font-weight: bold;
     }

@@ -39,6 +39,8 @@ import PenguinJamSpring2026Ja from "./ja/penguinjamspring2026.md?raw";
 import AllTheMods2026En from "./en/allthemods2026.md?raw";
 // PenguinModFourthAnniversary
 import PenguinModFourthAnniversaryEn from "./en/penguinmodfourthanniversary.md?raw";
+// KylomaskTakeover
+import KylomaskTakeoverEn from "./en/kylomasktakeover.md?raw";
 
 export default {
     "example": {
@@ -90,5 +92,8 @@ export default {
     },
     "penguinmodfourthanniversary": {
         "en": PenguinModFourthAnniversaryEn,
+    },
+    "kylomasktakeover": {
+        "en": KylomaskTakeoverEn,
     },
 };

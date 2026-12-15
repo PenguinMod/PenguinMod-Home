@@ -47,7 +47,7 @@
 
     const isAprilFirst = isAprilFools();
     const randomColor = (() => {
-        const colors = ["#00c3ff", "#ff4c4c", "#66757f", "#ffd000", "#b200fe"];
+        const colors = ["#0000ff", "#ff4c4c", "#66757f", "#ffd000", "#b200fe"];
         return colors[Math.round(Math.random() * (colors.length - 1))];
     })();
 
@@ -286,7 +286,7 @@
                         )}
                         holeColor="#222"
                         emptyColor="#555"
-                        fillColor="dodgerblue 0deg, dodgerblue"
+                        fillColor="blue 0deg, blue"
                         style="width: 28px;height:28px;"
                     />
                 </div>
@@ -295,7 +295,7 @@
                         progress={Translations.getLanguageFinishedPercentage(
                             languageCode,
                         )}
-                        fillColor="dodgerblue 0deg, dodgerblue"
+                        fillColor="blue 0deg, blue"
                         style="width: 28px;height:28px;"
                     />
                 </div>
@@ -364,7 +364,7 @@
     style={isAprilFirst ? `background-color: ${randomColor} !important` : ""}
 >
     <a class="logo" href="/">
-        <img class="logo-image" src="/navicon.png" alt="PenguinMod" />
+        <img class="logo-image" src="/takeoverlogo.svg" alt="KyloMod" />
     </a>
     <div style="margin-right: 12px;" />
     <div class="logo-launcher-margin" />
@@ -499,10 +499,10 @@
 
 <style>
     :root {
-        --penguinmod-color: #00c3ff;
+        --penguinmod-color: #0000ff;
     }
     :global(body.dark-mode) {
-        --penguinmod-color: #009ccc;
+        --penguinmod-color: #0000cc;
     }
 
     .bar {
@@ -645,7 +645,7 @@
     }
 
     .languageOption:hover {
-        background: dodgerblue !important;
+        background: blue !important;
         color: white;
     }
 

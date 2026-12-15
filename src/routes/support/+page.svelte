@@ -263,7 +263,7 @@
                 <div
                     class="detail-card"
                     bind:this={forceHtmlClass}
-                    style="background: dodgerblue"
+                    style="background: blue"
                 >
                     {@html String(
                         TranslationHandler.text(
@@ -343,13 +343,13 @@
     .detail-card {
         width: calc(100% - 24px);
         padding: 48px 12px;
-        background: dodgerblue;
+        background: blue;
         color: white;
         text-align: center;
     }
 
     .section-info {
-        background: #00c3ffad;
+        background: #0000ffad;
         height: 12rem;
         color: white;
         display: flex;
@@ -478,6 +478,6 @@
     }
 
     :global(body.dark-mode) a {
-        color: dodgerblue;
+        color: blue;
     }
 </style>

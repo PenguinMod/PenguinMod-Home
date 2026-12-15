@@ -551,7 +551,7 @@
                 </div>
                 <a
                     href="https://studio.penguinmod.com/PenguinMod-Guidelines/PROJECTS"
-                    style="margin-top:6px;color:dodgerblue"
+                    style="margin-top:6px;color:blue"
                     target="_blank"
                 >
                     <LocalizedText
@@ -889,7 +889,7 @@
     }
 
     .section-info {
-        background: #00c3ffad;
+        background: #0000ffad;
         height: 6rem;
         color: white;
         display: flex;
@@ -1069,7 +1069,7 @@
 
     .file-picker {
         display: block;
-        background-color: #00c3ff;
+        background-color: #0000ff;
         color: white;
         border-radius: 1000px;
         width: 100%;
@@ -1154,7 +1154,7 @@
     .guidelines-link {
         background: transparent;
         border: 0;
-        color: dodgerblue;
+        color: blue;
         text-decoration: underline;
         cursor: pointer;
     }

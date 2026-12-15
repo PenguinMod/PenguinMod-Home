@@ -3,9 +3,9 @@
     import Language from "../../resources/language.js";
     import EventPages from "../../resources/markdown/events/pages.js";
 
-    const isHavingEvent = false;
-    const eventName = "PenguinMod's Fourth Anniversary";
-    const eventPath = "penguinmodfourthanniversary";
+    const isHavingEvent = true;
+    const eventName = "Kylomask Takeover";
+    const eventPath = "kylomasktakeover";
     
     let currentLang = "en";
     let pageLang = "en";

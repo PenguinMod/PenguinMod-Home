@@ -41,7 +41,7 @@
 
 <style>
     a {
-        color: dodgerblue;
+        color: blue;
     }
 
     .section {

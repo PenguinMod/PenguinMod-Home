@@ -1128,7 +1128,7 @@
     }
 
     .section-info {
-        background: #00c3ffad;
+        background: #0000ffad;
         height: 8rem;
         color: white;
         display: flex;
@@ -1249,10 +1249,10 @@
     }
 
     :global(body.dark-mode) a {
-        color: dodgerblue;
+        color: blue;
     }
     .fake-link {
-        color: dodgerblue;
+        color: blue;
         text-decoration: underline;
         background: transparent;
         border: 0;

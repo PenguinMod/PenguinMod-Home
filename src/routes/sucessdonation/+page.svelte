@@ -131,7 +131,7 @@
   }
 
   .section-info {
-    background: #00c3ffad;
+    background: #0000ffad;
     height: 12rem;
     color: white;
     display: flex;

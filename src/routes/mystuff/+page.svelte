@@ -355,7 +355,7 @@
     }
 
     .section-info {
-        background: #00c3ffad;
+        background: #0000ffad;
         height: 6rem;
         color: white;
         display: flex;
@@ -400,7 +400,7 @@
     }
 
     :global(body.dark-mode) a {
-        color: dodgerblue;
+        color: blue;
     }
 
     /* edit project dropdown & options */
@@ -470,7 +470,7 @@
     }
     .dropdown-option-default:focus,
     .dropdown-option-default:hover {
-        background: #00c3ff;
+        background: #0000ff;
     }
 
     .dropdown-option-remix:focus,

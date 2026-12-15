@@ -495,7 +495,7 @@
 
     /* main a {
         margin-top: 8px;
-        color: dodgerblue;
+        color: blue;
         text-decoration: none;
     }
     :global(body.dark-mode) main a {
@@ -517,7 +517,7 @@
     }
 
     .create-acc[data-canCreate="true"] {
-        background: #00c3ff;
+        background: #0000ff;
         cursor: pointer;
         color: white;
     }

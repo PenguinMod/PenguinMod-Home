@@ -175,7 +175,7 @@
         width: 70%;
     }
     :global(body.dark-mode) :global(a) {
-        color: dodgerblue;
+        color: blue;
     }
     
     .event-banner {

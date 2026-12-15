@@ -502,6 +502,14 @@
                     lang={currentLang}
                 />
             </p>
+            
+            <div class="old-accounts-warning">
+                <p>
+                    You are creating a PenguinMod account.
+                    <br/>
+                    KyloMod is a temporary PenguinMod event rebranding, see <a href="/events/kylomasktakeover">the event for details</a>.
+                </p>
+            </div>
 
             <button class="gsi-material-button" on:click={googleOAuth}>
                 <div class="gsi-material-button-state"></div>
@@ -1045,7 +1053,7 @@
 
     main a {
         margin-top: 8px;
-        color: dodgerblue;
+        color: blue;
         text-decoration: none;
     }
     :global(body.dark-mode) :global(a),
@@ -1068,7 +1076,7 @@
     }
 
     .create-acc[data-canCreate="true"] {
-        background: #00c3ff;
+        background: #0000ff;
         cursor: pointer;
         color: white;
     }
@@ -1144,6 +1152,14 @@
         height: 96px;
         animation: profile-scroll 10s linear infinite;
         animation-delay: 3s;
+    }
+
+    .old-accounts-warning {
+        background: rgba(255, 196, 0, 0.212);
+        border: 1px solid rgb(143, 95, 32);
+        border-radius: 4px;
+        padding: 0 8px;
+        margin-bottom: 8px;
     }
 
     /* google stuff */

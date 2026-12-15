@@ -74,6 +74,6 @@
         color: rgb(93, 174, 255);
     }
     :global(body.dark-mode) :global(a) {
-        color: dodgerblue;
+        color: blue;
     }
 </style>

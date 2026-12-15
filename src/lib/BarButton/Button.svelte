@@ -50,7 +50,7 @@
     .button-highlight {
         outline: 0px;
         background-color: white;
-        color: #00c3ff;
+        color: #0000ff;
     }
     :global(body.dark-mode) .button-highlight {
         color: #009ccc;
