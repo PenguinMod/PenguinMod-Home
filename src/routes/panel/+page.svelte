@@ -226,7 +226,11 @@
     let selectedProjectReport = null;
     let selectedProjectRef = "";
     let selectedProjectId = linkedState.get("project");
-    $: selectedProjectId = String(selectedProjectRef).split("#").pop();
+    $: selectedProjectId = String(selectedProjectRef)
+        .split("#")
+        .pop()
+        .split("/")
+        .pop();
     let replacementThumbnail = null;
     let replacementThumbnailUrl = null;
     let projectFeatured = false;
@@ -413,7 +417,9 @@
                 userIPBanned = profile.isIPBanned;
                 userBanned =
                     profile.permBanned || profile.unbanTime > Date.now();
-                userBanTimeout = profile.unbanTime > Date.now() && new Date(profile.unbanTime);
+                userBanTimeout =
+                    profile.unbanTime > Date.now() &&
+                    new Date(profile.unbanTime);
                 remoteBan = profile.banReason;
                 profileBadges = profile.badges;
                 bioContent = profile.bio;
