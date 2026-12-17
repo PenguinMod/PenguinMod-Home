@@ -1108,7 +1108,7 @@ class ProjectApi {
                 admin,
                 approver,
             };
-            fetch(`${OriginApiUrl}/api/v1/users/assignPossition`, {
+            fetch(`${OriginApiUrl}/api/v1/users/assignPosition`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
